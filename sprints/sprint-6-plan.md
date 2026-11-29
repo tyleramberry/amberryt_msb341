@@ -1,0 +1,18 @@
+# Sprint 6 Plan
+
+**Goal:** In two weeks, Switchboard will be a complete, all-in-one daily agent toolset for managing agents across both of my Macs, bringing together harness switching (Hermes, Claude Code, Codex, Grokbot, and Buzz), cross-harness agent-to-agent delegation (with Hermes acting as chief of staff), a native Asana-style personal and agent to-do list, the decision/input inbox (including a Hermes UI plugin) with nightly distillation, a zero-exposure secret vault backed by 1Password, shared skills and shared memory synced via git between Macs, a Web UI audit log with real daily workflows migrated in, and MySI model benchmarking inside Switchboard. It will be the best version of my product this semester.
+
+**Why this:** The semester is coming to a close and I want to double down on Switchboard instead of switching projects again, getting every agent management tool completely working so I can run my real day-to-day workflows through it.
+
+**Done looks like:**
+- **Harness switching verified across harnesses:** Switchboard is live-tested and working on Hermes, Claude Code, Codex, Grokbot, and Buzz (not just unit-tested).
+- **Chief of staff cross-harness delegation:** Hermes can delegate tasks with context to other harnesses through Switchboard and get results back.
+- **Native Asana-style personal + agent to-do list:** A Switchboard-native to-do list (no two-way Asana sync) where personal tasks stay with me and agent tasks are assigned to specific agents working as teammates to check items off.
+- **Decision inbox + Hermes UI plugin + nightly distillation:** The inbox and nightly distillation run on real daily decisions, and a Hermes plugin lets me view and act on the Switchboard Inbox UI directly inside the Hermes UI.
+- **1Password secret vault:** Zero-exposure secrets support a 1Password CLI backend with real daily keys migrated in (not just the demo token).
+- **Mac-to-Mac git sync:** Shared memory, skills, and Home state sync cleanly between my MacBook Air and Mac mini.
+- **Web UI audit log + real daily migration:** The Switchboard Web UI shows an audit/activity log of real daily tool usage, with my actual workflows, notes, and keys running through Home.
+- **MySI inside Switchboard:** Personal model benchmarking (MySI) is integrated as a working agent tool inside Switchboard.
+- **Repo and demo evidence:** All code required to run Switchboard is committed in the repo, running locally on both Macs, and the demo shows real decision-making in the inbox, different agents collaborating on the to-do list, and Hermes delegating work to other harnesses.
+
+**Predicted difficulty:** 4
