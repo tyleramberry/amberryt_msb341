@@ -40,6 +40,9 @@ and why.
 - **Where Switchboard lives:** code, red-team results (`redteam/RESULTS.md`) and `WRITEUP.md` in
   the switchboard repo (public). Real data stays out of that repo: Home is `~/agent-home`, a
   local git repo on each Mac. Spec: `specs/004-agent-switchboard.md`.
+- **Switchboard Mac app (Dec 7):** native SwiftUI client over `switchboard ui` in the switchboard
+ repo's `desktop/` (same pattern as Sundae's `desktop/`). Build with
+ `cd desktop && ./scripts/build-app.sh --open`. Spec: `specs/005-switchboard-desktop-app.md`.
 - **Where the work lives:** `README.md` lists every repo and live link. Keep it current — it is what
   the graders use to find the work.
 - **Sprint review note:** much of the Switchboard work happens in the switchboard repo and in
