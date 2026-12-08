@@ -13,7 +13,7 @@ and why.
   memory, skills and a secrets manifest, with one MCP server every harness connects to.
   One-command setup in a new harness, handoff between agents without re-explaining, and secrets
   agents can use but never see. Code: https://github.com/tyleramberry/switchboard.
-- **Why this sprint:** I switch back and forth between Claude, Grokbot, Hermes and Buzz. One
+- **Why this sprint:** I switch back and forth between Claude, Codex, Grokbot and Hermes (Buzz dropped Dec 7, decision 010). One
   plug-and-play setup makes the next projects (finishing MySI, Sundae Planner) much easier. See
   `sprints/sprint-5-plan.md`.
 - **Herd (Sprint 4, reviewed):** the multiplayer Hermes plugin built for the Nous Research

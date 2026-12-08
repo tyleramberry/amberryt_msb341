@@ -3,6 +3,7 @@
 **Status:** Shipped (Sprint 5)
 **Date:** 2026-11-13
 **Sprint:** 5 (`sprints/sprint-5-plan.md`)
+**Update 2026-12-07:** Buzz is out of scope (`decisions/010-drop-buzz-from-switchboard.md`); supported harnesses are Hermes, Claude Code, Codex and Grokbot.
 
 ## Problem
 
