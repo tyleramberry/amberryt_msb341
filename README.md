@@ -23,7 +23,7 @@ history.
 |---|---|---|
 | Course repo (this one) | https://github.com/tyleramberry/amberryt_msb341 | Private, shared with Professor Murff (`sdmurff`) |
 | Herd: multiplayer plugin for Hermes Agent (Sprint 4) | https://github.com/tyleramberry/herd | Public |
-| Switchboard: all-in-one daily agent toolset across harnesses (Sprints 5 and 6) | https://github.com/tyleramberry/switchboard | Public. Spec: [`specs/004-agent-switchboard.md`](specs/004-agent-switchboard.md); Sprint 6 architecture: `docs/sprint-6-architecture.md` in the switchboard repo |
+| Switchboard: all-in-one daily agent toolset across harnesses (Sprints 5 and 6) | https://github.com/tyleramberry/switchboard | Public. Specs: [`specs/004-agent-switchboard.md`](specs/004-agent-switchboard.md), [`specs/005-switchboard-desktop-app.md`](specs/005-switchboard-desktop-app.md); Sprint 6 architecture and polish reports: `docs/sprint-6-architecture.md`, `docs/ui-polish-report.md` in the switchboard repo |
 | Switchboard Home sync repo (Sprint 6) | https://github.com/tyleramberry/agent-home | Private (memory, skills, secrets manifest; `.switchboard/` and `*.db*` gitignored) |
 | MySI engine and connector (MCP) | https://personal-bench.homeroom-app.workers.dev (connector URL: `/mcp`) | Public, no sign-in. "Get my MySI link" mints a personal connector URL (`/mcp/u/<key>`); rating pages at `/r/<run_id>`; owner log at `/admin` (password) |
 | MySI engine code | [`product/engine/`](product/engine/) | In-repo |
@@ -36,23 +36,23 @@ history.
 
 Sprint 4 work (Herd) lives in the `herd` repo and Sprint 5-6 work (Switchboard) lives in the `switchboard` repo above. The spec, decisions and sprint docs for both stay in this repo.
 
-## Sprint 6: Switchboard all-in-one daily agent toolset (in progress; due Dec 10)
+## Sprint 6: Switchboard all-in-one daily agent toolset (due Dec 10)
 
-Plan: [`sprints/sprint-6-plan.md`](sprints/sprint-6-plan.md). Architecture & QA reports: `docs/sprint-6-architecture.md`, `docs/sprint-6-qa-report.md`, and `docs/sprint-6-overnight-report.md` in [`switchboard`](https://github.com/tyleramberry/switchboard).
-Status against its "Done looks like" (as of Dec 3, 2026):
+Plan: [`sprints/sprint-6-plan.md`](sprints/sprint-6-plan.md). Specs: [`specs/004-agent-switchboard.md`](specs/004-agent-switchboard.md), [`specs/005-switchboard-desktop-app.md`](specs/005-switchboard-desktop-app.md). Architecture and QA reports: `docs/sprint-6-architecture.md`, `docs/sprint-6-qa-report.md`, `docs/sprint-6-overnight-report.md`, and `docs/ui-polish-report.md` in [`switchboard`](https://github.com/tyleramberry/switchboard).
+Status against its "Done looks like" (as of Dec 10, 2026):
 
 | Deliverable | Status | Where |
 |---|---|---|
-| Harness switching verified across harnesses | Live-verified on the Air for all four harnesses: Hermes, Claude Code and Codex (live delegations, Dec 3 to 5) and Grokbot (live Hermes to Grok Bot delegation, Dec 5, through a locally patched `gbot` because the stock CLI cannot reach Grok Bot 1.7). Buzz dropped from scope Dec 7 ([decision 010](decisions/010-drop-buzz-from-switchboard.md)). | `src/installers/`, `src/delegate.ts`, `docs/harnesses.md` in [`switchboard`](https://github.com/tyleramberry/switchboard) |
-| Chief of staff cross-harness delegation | Done & live-verified: `delegate_send/status/result` MCP tools + CLI shipped; live `hermes -> codex` delegation (`dl_a934e65764cc`) ran with shared Home context and saved a handoff note. | `src/delegate.ts`, `memory/2026-12-04-delegation-to-codex-...` |
-| Native Asana-style personal + agent to-do list | Done & live-verified: SQLite store, zero-MCP `switchboard todo` CLI, and Web UI `Tasks` tab; seeded with real personal + agent tasks, comment, and agent completion. | `src/todos.ts`, `ui/public/app.js` |
-| Decision inbox + Hermes UI plugin + nightly distillation | Done & live-verified: Hermes Desktop plugin installed at `~/.hermes/desktop-plugins/switchboard-inbox`; `npm run distill` ran on resolved inbox cards into shared memory rules. | `plugins/hermes-switchboard-inbox/`, `scripts/distill-inbox.ts` |
-| 1Password secret vault | Code-complete & unit-tested (9/9 tests, stdin-only, zero-exposure scrubbed). Live `op` CLI sign-in and daily key migration awaiting attended biometric step on Air. | `src/secrets/onepassword.ts` |
-| Mac-to-Mac git sync | Done & live-verified: private remote `tyleramberry/agent-home` wired via `switchboard sync`, pushed from MacBook Air and pulled on Mac mini with `.switchboard/` and `*.db*` excluded. | `src/sync.ts`, `tyleramberry/agent-home` (private) |
-| Web UI audit log + real daily migration | Done & active: scrubbed `audit.jsonl` + `/api/audit` + Web UI `Activity` tab logging real daily MCP/CLI/distill usage. | `src/audit.ts`, `ui/public/app.js` |
-| MySI inside Switchboard | Done: `mysi_suite_list/run/rank` MCP tools + CLI shipped; live suite created, blind-rated, ranked, and saved to Home memory (mock mode; real OpenRouter/Nous mode ready once API key is migrated to vault). | `src/mysi.ts` |
-| Verification gate & red team | Green: 153/153 tests pass, `switchboard doctor` 0 findings, canonical red-team 10/10 PASS refreshed Nov 30. | `redteam/RESULTS.md` |
-| Sprint 6 review, retro & 4-min Loom demo | Pending (due Thu Dec 10) | `sprints/sprint-6-review.md` (upcoming) |
+| Harness switching verified across harnesses | Live-verified on the Air for Hermes, Claude Code, Codex, Grokbot (through locally patched `gbot`), plus Cursor and T3 Code hooks/capture added Dec 7. Buzz dropped from scope Dec 7 ([decision 010](decisions/010-drop-buzz-from-switchboard.md)). | `src/installers/`, `src/delegate.ts`, `docs/harnesses.md` in [`switchboard`](https://github.com/tyleramberry/switchboard) |
+| Chief of staff cross-harness delegation | Done and live-verified: `delegate_send/status/result` MCP tools + CLI shipped; live `hermes -> codex` and `hermes -> gbot` delegations ran with shared Home context and saved handoff notes. | `src/delegate.ts`, `memory/2026-12-04-delegation-to-codex-...` |
+| Native Asana-style personal + agent to-do list | Done and live-verified: SQLite store, zero-MCP `switchboard todo` CLI, morning to-do import/dispatch to harnesses, Web UI `Tasks` tab, and native Mac app parity. | `src/todos.ts`, `ui/public/app.js`, `desktop/` |
+| Decision inbox + Hermes UI plugin + nightly distillation | Done and live-verified: Hermes Desktop plugin installed at `~/.hermes/desktop-plugins/switchboard-inbox`; `npm run distill` ran on resolved cards; inbox-to-session wake resumes the asking harness headlessly on decision; Stop hooks turn closing questions into cards. | `plugins/hermes-switchboard-inbox/`, `scripts/distill-inbox.ts`, `src/wake.ts` |
+| 1Password secret vault | Code-complete and unit-tested (9/9 tests, stdin-only, zero-exposure scrubbed). Live `op` CLI install and key migration stayed out of scope; macOS Keychain remained the active backend (`DEMO_API_TOKEN`, `OPENROUTER_API_KEY` in manifest). | `src/secrets/onepassword.ts` |
+| Mac-to-Mac git sync + auto memory | Done and live-verified: private remote `tyleramberry/agent-home` wired via `switchboard sync`, automatic memory hooks capture sessions and inject context, autopilot syncs Home on a schedule, and two-way skill sync keeps harness skills aligned. | `src/sync.ts`, `src/skills/`, `tyleramberry/agent-home` (private) |
+| Web UI audit log + native Mac app + Wave 1 polish | Done and active: scrubbed `audit.jsonl` + `/api/audit` + Web UI `Activity` tab logging real daily usage, Wave 1 Web UI polish, plus a native SwiftUI macOS app (`desktop/`, Spec 005) with full UI redesign, native secrets manifest editor, and Cmd+K palette. | `src/audit.ts`, `ui/public/`, `desktop/`, `docs/ui-polish-report.md` |
+| MySI inside Switchboard | Done: `mysi_suite_list/run/rank` MCP tools + CLI + blind rating directly in the Inbox (default lineup GPT-6.1 Sol, Claude Sonnet 5.5, Gemini 4 Argon, hiding vendor self-names). Live mock run rated and ranked; OpenRouter manifest entry configured. | `src/mysi.ts` |
+| Verification gate and red team | Green: unit/integration tests pass, `switchboard doctor` 0 findings, canonical red-team 10/10 PASS refreshed Nov 30, Wave 1 UI polish verified Dec 9. | `redteam/RESULTS.md`, `docs/ui-polish-report.md` |
+| Sprint 6 review, retro and 4-min Loom demo | Pending (due Thu Dec 10) | `sprints/sprint-6-review.md` (upcoming) |
 
 ## Sprint 5: Switchboard, one shared setup for every agent harness (shipped; reviewed)
 

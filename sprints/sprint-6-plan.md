@@ -20,3 +20,4 @@
 ## Changes
 
 - **Dec 7: Buzz removed from scope.** I stopped using Buzz, so harness switching now covers Hermes, Claude Code, Codex and Grokbot. Buzz was also the last harness without a live test (its CLI was never paired). Its installer and delegation adapter were removed from Switchboard. Record: [`decisions/010-drop-buzz-from-switchboard.md`](../decisions/010-drop-buzz-from-switchboard.md).
+- **Dec 10: Native Mac app and daily workflow upgrades added; 1Password backend kept code-only.** Added the native SwiftUI Mac app (`desktop/`, Spec 005, full UI redesign Dec 10), automatic memory hooks + autopilot, Cursor/T3 Code support, inbox-to-session wake, morning to-do dispatch, two-way skill sync, and MySI blind rating inside the Inbox. Left the 1Password CLI backend at code + unit tests (macOS Keychain stayed the live vault backend without installing `op`).

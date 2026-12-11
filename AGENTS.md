@@ -9,34 +9,41 @@ and why.
 
 - **My role:** Solo founder: product, engineering, design, and go-to-market. On Herd (Sprint 4)
   I built with a co-founder.
-- **Now (Sprint 5, from 2026-11-11): Switchboard**, one shared Home (`~/agent-home`) holding my
-  memory, skills and a secrets manifest, with one MCP server every harness connects to.
-  One-command setup in a new harness, handoff between agents without re-explaining, and secrets
-  agents can use but never see. Code: https://github.com/tyleramberry/switchboard.
-- **Why this sprint:** I switch back and forth between Claude, Codex, Grokbot and Hermes (Buzz dropped Dec 7, decision 010). One
-  plug-and-play setup makes the next projects (finishing MySI, Sundae Planner) much easier. See
-  `sprints/sprint-5-plan.md`.
+- **Now (Sprint 6, from 2026-11-23, due 2026-12-10): Switchboard**, an all-in-one daily agent
+  toolset across both Macs built around one shared Home (`~/agent-home`). Covers harness
+  switching (Hermes, Claude Code, Codex, Grokbot, plus Cursor and T3 Code hooks/capture; Buzz
+  dropped Dec 7, decision 010), cross-harness delegation, native personal + agent to-do list
+  with morning dispatch, Decision Inbox + Hermes UI plugin + nightly distillation + session wake,
+  zero-exposure secrets (Keychain live; 1Password backend code + unit tests), Mac-to-Mac git
+  sync + automatic memory + two-way skill sync, Web UI audit log + Wave 1 polish, native SwiftUI
+  Mac app (`desktop/`, Spec 005), and MySI inside Switchboard. Code:
+  https://github.com/tyleramberry/switchboard.
+- **Why this sprint:** Double down on Switchboard for the final sprint so every daily agent
+  workflow runs through it across both Macs. See `sprints/sprint-6-plan.md`.
 - **Herd (Sprint 4, reviewed):** the multiplayer Hermes plugin built for the Nous Research
   hackathon lives at https://github.com/tyleramberry/herd. Review and retro:
   `sprints/sprint-4-review.md`. The hackathon entry was incomplete as of that review.
-- **On hold: MySI** ("my SI", short for my superintelligence), a personal model
-  benchmark. It turns the work a person actually uses AI for into test tasks, runs them on
-  several models, and ranks the models for that person. Pivoted from Homeroom in Sprint 3
-  (`decisions/006-pivot-to-personal-benchmark.md`). Belief behind it: each person should own
-  their own personal superintelligence, which includes knowing which model to use and being free
-  to switch. Form factor: a hosted engine reached through a remote MCP connector, plus one small
-  page for blind rating; 3 models from different vendors through OpenRouter by default (up to
-  5), judges score internally, and the ranking comes only from the person's blind picks, with one
-  winner (decision 009). One outside user so far (my wife, interview 06, 2026-10-24).
+- **MySI (integrated into Switchboard in Sprint 6; hosted worker still live):** ("my SI", short
+  for my superintelligence), a personal model benchmark. It turns the work a person actually uses
+  AI for into test tasks, runs them on several models, and ranks the models for that person.
+  Pivoted from Homeroom in Sprint 3 (`decisions/006-pivot-to-personal-benchmark.md`). Belief
+  behind it: each person should own their own personal superintelligence, which includes knowing
+  which model to use and being free to switch. Form factor: a hosted engine reached through a
+  remote MCP connector, plus one small page for blind rating; 3 models from different vendors
+  through OpenRouter by default (up to 5), judges score internally, and the ranking comes only
+  from the person's blind picks, with one winner (decision 009). One outside user so far (my
+  wife, interview 06, 2026-10-24).
 
 ## Current state
 
-- **This sprint's goal (Sprint 5):** the five "Done looks like" items in `sprints/sprint-5-plan.md`,
-  plus the mid-sprint additions documented there. Status Nov 23: built and verified on both Macs
-  (Air Nov 16, fresh Mac mini install Nov 19), red team 10/10 with all findings fixed, 92/92
-  tests, plus localhost Web UI (`switchboard ui`), SQLite Decision Inbox (`switchboard inbox`),
-  and nightly memory distillation (`npm run distill`). `WRITEUP.md` is finalized; the sprint
-  review and retro are next.
+- **This sprint's goal (Sprint 6):** Make Switchboard a complete, all-in-one daily agent toolset
+  across both Macs (`sprints/sprint-6-plan.md`). Status Dec 10: all core deliverables shipped
+  and live-verified on the Air (harness switching, cross-harness delegation, native to-do list
+  + dispatch, Decision Inbox + Hermes plugin + distillation + wake, Mac-to-Mac git sync + auto
+  memory + two-way skill sync, Web UI audit log + Wave 1 polish, MySI blind rating in Inbox),
+  plus the native SwiftUI Mac app (`desktop/`, Spec 005, full UI redesign Dec 10). 1Password
+  backend stayed code + unit tests (macOS Keychain remained the active vault). Sprint 6 review,
+  retro, and 4-minute semester Loom demo are next.
 - **Where Switchboard lives:** code, red-team results (`redteam/RESULTS.md`) and `WRITEUP.md` in
   the switchboard repo (public). Real data stays out of that repo: Home is `~/agent-home`, a
   local git repo on each Mac. Spec: `specs/004-agent-switchboard.md`.
